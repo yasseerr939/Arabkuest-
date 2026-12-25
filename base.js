@@ -5,7 +5,7 @@
             { char: 'ث', name: 'Tha', translit: 'th', sound: 'z española ("zapato")', forms: 'ثـ ـثـ ـث' },
             { char: 'ج', name: 'Jim', translit: 'j', sound: 'j inglesa ("job")', forms: 'جـ ـجـ ـج' },
             { char: 'ح', name: 'Ha', translit: 'ḥ', sound: 'fricativa faríngea sorda, sin equivalente exacto en español', forms: 'حـ ـحـ ـح' },
-            { char: 'خ', name: 'Kha', translit: 'kh', sound: 'j española ("jamón")', forms: 'خـ ـخـ ـخ' },
+            { char: 'خ', name: 'Kha', translit: 'kh', sound: 'j española ("jardín")', forms: 'خـ ـخـ ـخ' },
             { char: 'د', name: 'Dal', translit: 'd', sound: 'd suave', forms: 'د ـد' },
             { char: 'ذ', name: 'Dhal', translit: 'dh', sound: 'd suave ("this")', forms: 'ذ ـذ' },
             { char: 'ر', name: 'Ra', translit: 'r', sound: 'r vibrante simple', forms: 'ر ـر' },
@@ -46,8 +46,8 @@
                     },
                     {
                         type: 'mcq', prompt: '¿Qué sonido tiene la letra "خ"?', arabic: 'خ', translit: 'khāʾ', audio: 'خاء',
-                        options: ['Como la "j" de jamón', 'Como la "m" de mesa', 'Como la "f" de faro', 'Como la "s" de sol'], answer: 0,
-                        explanation: 'خ (Kha) se pronuncia fuerte como la "j" en español (jamón, reloj).'
+                        options: ['Como la "j" de jardín', 'Como la "m" de mesa', 'Como la "f" de faro', 'Como la "s" de sol'], answer: 0,
+                        explanation: 'خ (Kha) se pronuncia fuerte como la "j" en español (jardín, reloj).'
                     },
                     {
                         type: 'match', prompt: 'Empareja cada letra con su nombre',
