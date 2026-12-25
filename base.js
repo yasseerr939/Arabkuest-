@@ -33,24 +33,24 @@
             // ---------- PRINCIPIANTE ----------
             {
                 id: 'b1', level: 'beginner', levelLabel: 'Principiante', arabicTitle: 'الأبجدية', title: 'El alfabeto árabe', icon: 'أ', color: 'emerald', xp: 30, gems: 15,
-                description: 'Reconoce tus primeras letras, sonidos y formas.',
+                description: 'Reconoce las letras, sus puntos y las formas que adoptan al escribir.',
                 exercises: [
                     {
                         type: 'flashcard', arabic: 'أَ / بَ / تَ', translit: 'a / ba / ta', es: 'Hamza sobre alif, bāʾ y tāʾ con fatḥa',
                         note: 'La escritura árabe va de derecha a izquierda; los números suelen mantener su orden de izquierda a derecha. En أَ aparece hamza sobre alif con fatḥa.'
                     },
                     {
-                        type: 'mcq', prompt: '¿Qué letra es esta?', arabic: 'ب', translit: 'bāʾ', audio: 'باء',
+                        type: 'mcq', prompt: '¿Qué letra es esta?', arabic: 'ب', translit: 'bāʾ',
                         options: ['Alif / hamza', 'Ba (b)', 'Ta (t)', 'Mim (m)'], answer: 1,
                         explanation: 'La letra ب (Ba) tiene un solo punto debajo y suena como la "b" española.'
                     },
                     {
-                        type: 'mcq', prompt: '¿Qué sonido tiene la letra "خ"?', arabic: 'خ', translit: 'khāʾ', audio: 'خاء',
-                        options: ['Como la "j" de jardín', 'Como la "m" de mesa', 'Como la "f" de faro', 'Como la "s" de sol'], answer: 0,
-                        explanation: 'خ (Kha) se pronuncia fuerte como la "j" en español (jardín, reloj).'
+                        type: 'mcq', prompt: '¿Qué distingue visualmente esta letra?', arabic: 'خ',
+                        options: ['Un punto encima', 'Un punto debajo', 'Dos puntos encima', 'Ningún punto'], answer: 0,
+                        explanation: 'خ (khāʾ) tiene un punto encima. ج (jīm) tiene un punto debajo y ح (ḥāʾ) no tiene puntos.'
                     },
                     {
-                        type: 'match', prompt: 'Empareja cada letra con su nombre',
+                        type: 'match', prompt: 'Elige el nombre de esta letra',
                         pairs: [
                             { ar: 'م', es: 'Mim (m)' },
                             { ar: 'س', es: 'Sin (s)' },
@@ -69,13 +69,13 @@
                         note: 'Saludo habitual en árabe estándar.'
                     },
                     {
-                        type: 'mcq', prompt: '¿Qué significa esta expresión?', arabic: 'شُكْراً جَزِيلاً', translit: 'Shukran jazīlan', audio: 'شكراً جزيلاً',
+                        type: 'mcq', prompt: '¿Qué significa esta expresión?', arabic: 'شُكْراً جَزِيلاً', translit: 'Shukran jazīlan',
                         options: ['Por favor', 'Muchas gracias', 'Buenas noches', 'Hasta luego'], answer: 1,
                         explanation: 'شُكْراً (Shukran) significa gracias, y جَزِيلاً (jazīlan) significa mucho.'
                     },
                     {
                         type: 'builder', prompt: 'Construye la frase: "¿Cómo estás?"', targetEs: '¿Cómo estás?',
-                        words: ['كَيْفَ', 'حَالُكَ؟', 'شُكْراً', 'مَرْحَباً'], correctOrder: ['كَيْفَ', 'حَالُكَ؟'], translit: 'Kayfa ḥāluka?', audio: 'كيف حالك؟',
+                        words: ['كَيْفَ', 'حَالُكَ؟', 'شُكْراً', 'مَرْحَباً'], correctOrder: ['كَيْفَ', 'حَالُكَ؟'], translit: 'Kayfa ḥāluka?',
                         explanation: 'كَيْفَ (cómo) + حَالُكَ (tu estado).'
                     },
                     {
@@ -98,7 +98,7 @@
                         note: 'Los números arábigos orientales se escriben: ١ (1), ٢ (2), ٣ (3).'
                     },
                     {
-                        type: 'mcq', prompt: '¿Qué color es "أَزْرَق"?', arabic: 'أَزْرَق', translit: 'Azraq', audio: 'أزرق',
+                        type: 'mcq', prompt: '¿Qué color es "أَزْرَق"?', arabic: 'أَزْرَق', translit: 'Azraq',
                         options: ['Rojo', 'Verde', 'Azul', 'Amarillo'], answer: 2,
                         explanation: 'أَزْرَق (azraq) significa azul.'
                     },
@@ -119,7 +119,7 @@
                 exercises: [
                     {
                         type: 'builder', prompt: 'Ordena: "Mi nombre es..."', targetEs: 'Mi nombre es Rami',
-                        words: ['اسْمِي', 'رَامِي', 'مِنْ', 'شُكْراً'], correctOrder: ['اسْمِي', 'رَامِي'], translit: 'Ismī Rāmī', audio: 'اسمي رامي',
+                        words: ['اسْمِي', 'رَامِي', 'مِنْ', 'شُكْراً'], correctOrder: ['اسْمِي', 'رَامِي'], translit: 'Ismī Rāmī',
                         explanation: 'اِسْم (nombre) + ي (mi) = اسْمِي (mi nombre).'
                     },
                     {
@@ -132,7 +132,7 @@
                         ]
                     },
                     {
-                        type: 'mcq', prompt: '¿Cómo se dice "Encantado de conocerte"?', arabic: 'تَشَرَّفْنَا', translit: 'Tasharrafnā', audio: 'تشرفنا',
+                        type: 'mcq', prompt: '¿Cómo se dice "Encantado de conocerte"?', arabic: 'تَشَرَّفْنَا', translit: 'Tasharrafnā',
                         options: ['Buenos días', 'Encantado / Es un honor', 'Hasta mañana', 'De nada'], answer: 1,
                         explanation: 'تَشَرَّفْنَا viene de la raíz de "honor" (شرف).'
                     }
@@ -149,13 +149,13 @@
                         note: 'En presente, el prefijo أَ- (a-) indica la primera persona (yo).'
                     },
                     {
-                        type: 'mcq', prompt: '¿Qué significa "أَشْرَبُ المَاءَ"?', arabic: 'أَشْرَبُ المَاءَ', translit: 'Ashrabu al-māʾa', audio: 'أشرب الماء',
+                        type: 'mcq', prompt: '¿Qué significa "أَشْرَبُ المَاءَ"?', arabic: 'أَشْرَبُ المَاءَ', translit: 'Ashrabu al-māʾa',
                         options: ['Como pan', 'Bebo agua', 'Leo un libro', 'Voy a casa'], answer: 1,
                         explanation: 'أَشْرَبُ (yo bebo) + المَاءَ (el agua).'
                     },
                     {
                         type: 'builder', prompt: 'Traduce: "Yo hablo árabe"', targetEs: 'Yo hablo árabe',
-                        words: ['أَنَا', 'أَتَكَلَّمُ', 'العَرَبِيَّةَ', 'المَاءَ'], correctOrder: ['أَنَا', 'أَتَكَلَّمُ', 'العَرَبِيَّةَ'], translit: 'Anā atakallamu al-ʿarabiyyata', audio: 'أنا أتكلم العربية',
+                        words: ['أَنَا', 'أَتَكَلَّمُ', 'العَرَبِيَّةَ', 'المَاءَ'], correctOrder: ['أَنَا', 'أَتَكَلَّمُ', 'العَرَبِيَّةَ'], translit: 'Anā atakallamu al-ʿarabiyyata',
                         explanation: 'Aquí se emplea sujeto + verbo + objeto. También es habitual verbo + sujeto + objeto.'
                     }
                 ]
@@ -165,13 +165,13 @@
                 description: 'Pide comida, pregunta precios y regatea con cortesía.',
                 exercises: [
                     {
-                        type: 'mcq', prompt: '¿Cómo preguntas "¿Cuánto cuesta esto?"?', arabic: 'بِكَمْ هَذَا؟', translit: 'Bikam hādhā?', audio: 'بكم هذا؟',
+                        type: 'mcq', prompt: '¿Cómo preguntas "¿Cuánto cuesta esto?"?', arabic: 'بِكَمْ هَذَا؟', translit: 'Bikam hādhā?',
                         options: ['¿Dónde está el baño?', '¿Cuánto cuesta esto?', '¿Qué hora es?', '¿Cómo te llamas?'], answer: 1,
                         explanation: 'بِكَمْ significa "¿por cuánto?" y هَذَا significa "esto".'
                     },
                     {
                         type: 'builder', prompt: 'Traduce: "Quiero café, por favor"', targetEs: 'Quiero café, por favor',
-                        words: ['أُرِيدُ', 'قَهْوَةً', 'مِنْ فَضْلِكَ', 'بِكَمْ'], correctOrder: ['أُرِيدُ', 'قَهْوَةً', 'مِنْ فَضْلِكَ'], translit: 'Urīdu qahwatan min faḍlika', audio: 'أريد قهوة من فضلك',
+                        words: ['أُرِيدُ', 'قَهْوَةً', 'مِنْ فَضْلِكَ', 'بِكَمْ'], correctOrder: ['أُرِيدُ', 'قَهْوَةً', 'مِنْ فَضْلِكَ'], translit: 'Urīdu qahwatan min faḍlika',
                         explanation: 'أُرِيدُ (quiero) + قَهْوَةً (café) + مِنْ فَضْلِكَ (por favor).'
                     },
                     {
@@ -199,7 +199,7 @@
                         ]
                     },
                     {
-                        type: 'mcq', prompt: '¿Qué significa "أَيْنَ المَحَطَّةُ؟"?', arabic: 'أَيْنَ المَحَطَّةُ؟', translit: 'Ayna al-maḥaṭṭatu?', audio: 'أين المحطة؟',
+                        type: 'mcq', prompt: '¿Qué significa "أَيْنَ المَحَطَّةُ؟"?', arabic: 'أَيْنَ المَحَطَّةُ؟', translit: 'Ayna al-maḥaṭṭatu?',
                         options: ['¿Dónde está la estación?', '¿A qué hora sale el tren?', 'Quiero un billete', 'El hotel está cerca'], answer: 0,
                         explanation: 'أَيْنَ (dónde) + المَحَطَّةُ (la estación).'
                     }
@@ -214,7 +214,7 @@
                         note: 'En árabe los posesivos se añaden como sufijos al final del sustantivo.'
                     },
                     {
-                        type: 'mcq', prompt: 'Si "بَيْت" es casa, ¿qué significa "بَيْتُنَا"?', arabic: 'بَيْتُنَا', translit: 'Baytunā', audio: 'بيتنا',
+                        type: 'mcq', prompt: 'Si "بَيْت" es casa, ¿qué significa "بَيْتُنَا"?', arabic: 'بَيْتُنَا', translit: 'Baytunā',
                         options: ['Mi casa', 'Tu casa', 'Nuestra casa', 'Su casa (de él)'], answer: 2,
                         explanation: 'El sufijo ـنَا (-nā) significa "nuestro/a".'
                     }
@@ -250,7 +250,7 @@
                         note: 'Uno de los proverbios más célebres de la cultura árabe.'
                     },
                     {
-                        type: 'mcq', prompt: '¿Qué expresa el proverbio "الصَّبْرُ مِفْتَاحُ الفَرَجِ"?', arabic: 'الصَّبْرُ مِفْتَاحُ الفَرَجِ', translit: 'Aṣ-ṣabru miftāḥu al-faraji', audio: 'الصبر مفتاح الفرج',
+                        type: 'mcq', prompt: '¿Qué expresa el proverbio "الصَّبْرُ مِفْتَاحُ الفَرَجِ"?', arabic: 'الصَّبْرُ مِفْتَاحُ الفَرَجِ', translit: 'Aṣ-ṣabru miftāḥu al-faraji',
                         options: ['La paciencia es la llave del alivio', 'El tiempo es oro', 'La unión hace la fuerza', 'Más vale tarde que nunca'], answer: 0,
                         explanation: 'Observa la palabra مِفْتَاح (miftāḥ = llave), de ahí el nombre de la antigua aplicación Al-Miftah.'
                     }
@@ -265,7 +265,7 @@
                         note: 'Muchas palabras derivan de raíces trilíteras; también existen otras raíces y préstamos.'
                     },
                     {
-                        type: 'mcq', prompt: 'La raíz د-ر-س (D-R-S) se relaciona con:', arabic: 'دَرْس / مَدْرَسَة / مُدَرِّس', translit: 'dars / madrasa / mudarris', audio: 'درس مدرسة مدرس',
+                        type: 'mcq', prompt: 'La raíz د-ر-س (D-R-S) se relaciona con:', arabic: 'دَرْس / مَدْرَسَة / مُدَرِّس', translit: 'dars / madrasa / mudarris',
                         options: ['Viajar y moverse', 'Estudiar y enseñar', 'Comer y beber', 'Escribir y leer'], answer: 1,
                         explanation: 'دَرْس (lección), مَدْرَسَة (escuela), مُدَرِّس (profesor).'
                     }
@@ -277,13 +277,13 @@
                 exercises: [
                     {
                         type: 'mcq', prompt: 'Lee: "ذَهَبَتْ لَيْلَى إِلَى المَكْتَبَةِ لِتَقْرَأَ كِتَاباً عَنِ التَّارِيخِ." ¿A dónde fue Layla?',
-                        arabic: 'المَكْتَبَة', translit: 'Dhahabat Laylā ilā al-maktabati litaqraʾa kitāban ʿan at-tārīkh', audio: 'ذهبت ليلى إلى المكتبة لتقرأ كتابا عن التاريخ',
+                        arabic: 'المَكْتَبَة', translit: 'Dhahabat Laylā ilā al-maktabati litaqraʾa kitāban ʿan at-tārīkh',
                         options: ['Al mercado', 'A la biblioteca', 'Al aeropuerto', 'Al parque'], answer: 1,
                         explanation: 'إِلَى المَكْتَبَةِ significa "a la biblioteca", para leer un libro de historia (التَّارِيخ).'
                     },
                     {
                         type: 'builder', prompt: 'Construye: "El conocimiento es luz"', targetEs: 'El conocimiento es luz',
-                        words: ['العِلْمُ', 'نُورٌ', 'مِفْتَاحٌ', 'صَبْرٌ'], correctOrder: ['العِلْمُ', 'نُورٌ'], translit: 'Al-ʿilmu nūrun', audio: 'العلم نور',
+                        words: ['العِلْمُ', 'نُورٌ', 'مِفْتَاحٌ', 'صَبْرٌ'], correctOrder: ['العِلْمُ', 'نُورٌ'], translit: 'Al-ʿilmu nūrun',
                         explanation: 'Oración nominal simple (جملة اسمية) sin verbo "ser" en presente.'
                     }
                 ]
