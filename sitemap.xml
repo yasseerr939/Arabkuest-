@@ -1,2 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://arabkuest.pages.dev/</loc></url><url><loc>https://arabkuest.pages.dev/alfabeto/</loc></url><url><loc>https://arabkuest.pages.dev/gramatica/</loc></url><url><loc>https://arabkuest.pages.dev/vocabulario/</loc></url><url><loc>https://arabkuest.pages.dev/biblioteca/</loc></url><url><loc>https://arabkuest.pages.dev/faq/</loc></url><url><loc>https://arabkuest.pages.dev/privacidad/</loc></url><url><loc>https://arabkuest.pages.dev/terminos/</loc></url><url><loc>https://arabkuest.pages.dev/cookies/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://arabkuest.pages.dev/</loc></url>
+  <url><loc>https://arabkuest.pages.dev/alfabeto/</loc></url>
+  <url><loc>https://arabkuest.pages.dev/gramatica/</loc></url>
+  <url><loc>https://arabkuest.pages.dev/vocabulario/</loc></url>
+  <url><loc>https://arabkuest.pages.dev/biblioteca/</loc></url>
+  <url><loc>https://arabkuest.pages.dev/faq/</loc></url>
+  <url><loc>https://arabkuest.pages.dev/privacidad/</loc></url>
+  <url><loc>https://arabkuest.pages.dev/terminos/</loc></url>
+  <url><loc>https://arabkuest.pages.dev/cookies/</loc></url>
+  <url><loc>https://arabkuest.pages.dev/guias/leer-vocales/</loc></url>
+  <url><loc>https://arabkuest.pages.dev/guias/oracion-nominal/</loc></url>
+  <url><loc>https://arabkuest.pages.dev/guias/articulo-definido/</loc></url>
+  <url><loc>https://arabkuest.pages.dev/guias/</loc></url>
+  <url><loc>https://arabkuest.pages.dev/sobre/</loc></url>
+  <url><loc>https://arabkuest.pages.dev/contacto/</loc></url>
+</urlset>
