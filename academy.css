@@ -94,3 +94,5 @@ button.icon-tile{text-align:left;width:100%}.icon-tile h3{margin:0}
  .print-page .paper-solutions{break-before:page;border:0;padding:0;margin:0}
  .print-page .paper-solutions ol{padding-left:16pt}
 }
+
+@media screen{.print-page{background:#fff!important;color:#171717!important;border:1px solid #ddd!important;border-radius:4px!important;box-shadow:none!important}.print-page *{color:#171717!important;background-color:transparent!important;box-shadow:none!important}.print-page .reference-table th{border-bottom:1px solid #777}.print-page .paper-head{border-color:#999}.print-page .rule{border-color:#aaa}}
