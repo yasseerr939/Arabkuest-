@@ -96,3 +96,9 @@ button.icon-tile{text-align:left;width:100%}.icon-tile h3{margin:0}
 }
 
 @media screen{.print-page{background:#fff!important;color:#171717!important;border:1px solid #ddd!important;border-radius:4px!important;box-shadow:none!important}.print-page *{color:#171717!important;background-color:transparent!important;box-shadow:none!important}.print-page .reference-table th{border-bottom:1px solid #777}.print-page .paper-head{border-color:#999}.print-page .rule{border-color:#aaa}}
+
+/* Keep the home heading and subtitle aligned at every viewport. */
+.home-intro{width:100%;min-width:0;box-sizing:border-box;text-align:center;}
+.home-intro>div{width:100%;min-width:0;}
+.home-intro h1{max-width:100%;margin-inline:auto;overflow-wrap:break-word;}
+.home-intro p{width:auto;max-width:min(640px,100%);margin:8px auto 0;text-align:center;overflow-wrap:break-word;}
