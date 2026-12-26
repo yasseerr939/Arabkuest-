@@ -14,3 +14,4 @@ https://arabkuest.pages.dev/guias/
 https://arabkuest.pages.dev/sobre/
 https://arabkuest.pages.dev/contacto/
 https://arabkuest.pages.dev/ejercicios/
+https://arabkuest.pages.dev/guias/transferir-progreso/
