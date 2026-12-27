@@ -165,8 +165,8 @@
                 description: 'Pide comida, pregunta precios y regatea con cortesía.',
                 exercises: [
                     {
-                        type: 'mcq', prompt: '¿Cómo preguntas "¿Cuánto cuesta esto?"?', arabic: 'بِكَمْ هَذَا؟', translit: 'Bikam hādhā?',
-                        options: ['¿Dónde está el baño?', '¿Cuánto cuesta esto?', '¿Qué hora es?', '¿Cómo te llamas?'], answer: 1,
+                        type: 'mcq', prompt: '¿Qué significa esta pregunta en el mercado?', arabic: 'بِكَمْ هَذَا؟', translit: 'Bikam hādhā?',
+                        options: ['¿Tiene algo más barato?', '¿Cuánto cuesta esto?', '¿Puedo pagar con tarjeta?', '¿Cuánto quiere comprar?'], answer: 1,
                         explanation: 'بِكَمْ significa "¿por cuánto?" y هَذَا significa "esto".'
                     },
                     {
