@@ -118,7 +118,7 @@
                 description: 'Preséntate y habla de tu familia en árabe.',
                 exercises: [
                     {
-                        type: 'builder', prompt: 'Ordena: "Mi nombre es..."', targetEs: 'Mi nombre es Rami',
+                        type: 'builder', prompt: 'Ordena: "Mi nombre es Rami"', targetEs: 'Mi nombre es Rami',
                         words: ['اسْمِي', 'رَامِي', 'مِنْ', 'شُكْراً'], correctOrder: ['اسْمِي', 'رَامِي'], translit: 'Ismī Rāmī',
                         explanation: 'اِسْم (nombre) + ي (mi) = اسْمِي (mi nombre).'
                     },
@@ -154,8 +154,8 @@
                         explanation: 'أَشْرَبُ (yo bebo) + المَاءَ (el agua).'
                     },
                     {
-                        type: 'builder', prompt: 'Traduce: "Yo hablo árabe"', targetEs: 'Yo hablo árabe',
-                        words: ['أَنَا', 'أَتَكَلَّمُ', 'العَرَبِيَّةَ', 'المَاءَ'], correctOrder: ['أَنَا', 'أَتَكَلَّمُ', 'العَرَبِيَّةَ'], translit: 'Anā atakallamu al-ʿarabiyyata',
+                        type: 'builder', prompt: 'Traduce usando el pronombre explícito: "Yo hablo árabe"', targetEs: 'Yo hablo árabe',
+                        words: ['أَنَا', 'أَتَكَلَّمُ', 'العَرَبِيَّةَ', 'المَاءَ'], correctOrder: ['أَنَا', 'أَتَكَلَّمُ', 'العَرَبِيَّةَ'], acceptedOrders: [['أَنَا', 'أَتَكَلَّمُ', 'العَرَبِيَّةَ'], ['أَتَكَلَّمُ', 'أَنَا', 'العَرَبِيَّةَ']], translit: 'Anā atakallamu al-ʿarabiyyata',
                         explanation: 'Aquí se emplea sujeto + verbo + objeto. También es habitual verbo + sujeto + objeto.'
                     }
                 ]
@@ -170,7 +170,7 @@
                         explanation: 'بِكَمْ significa "¿por cuánto?" y هَذَا significa "esto".'
                     },
                     {
-                        type: 'builder', prompt: 'Traduce: "Quiero café, por favor"', targetEs: 'Quiero café, por favor',
+                        type: 'builder', prompt: 'Traduce: "Quiero café, por favor" (fórmula de cortesía al final)', targetEs: 'Quiero café, por favor',
                         words: ['أُرِيدُ', 'قَهْوَةً', 'مِنْ فَضْلِكَ', 'بِكَمْ'], correctOrder: ['أُرِيدُ', 'قَهْوَةً', 'مِنْ فَضْلِكَ'], translit: 'Urīdu qahwatan min faḍlika',
                         explanation: 'أُرِيدُ (quiero) + قَهْوَةً (café) + مِنْ فَضْلِكَ (por favor).'
                     },
