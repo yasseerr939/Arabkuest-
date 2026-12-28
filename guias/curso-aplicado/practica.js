@@ -13,10 +13,23 @@ function btn(label,fn,cls){let b=el("button",label);b.type="button";if(cls)b.cla
 function shuffle(a){let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
 const size=()=>Number($("sessionSize").value)||5;
 const weak=x=>state.items[x.id]&&state.items[x.id].streak===0, consolidated=x=>(state.items[x.id]?.streak||0)>=3;
-function skillItems(){let k=$("skillFilter").value;return bank.filter(x=>k==="weak"?weak(x):k==="write"?x.q[5]?.kind==="write":k==="order"?x.q[5]?.kind==="order":!state.items[x.id]);}
+const moduleTopics=[['b1','g01','g02'],['g03','g04','g11','g07'],['g11','g08','g09'],['g05','g15','g16'],['g12','g20','g08'],['g13','g09','g11'],['g17','g18']];
+let mainCompleted=new Set();try{mainCompleted=new Set(JSON.parse(localStorage.getItem('arabkuest_state_v1')||'{}').completed||[])}catch{}
+const mainStudied=id=>mainCompleted.has(id)&&(ARAB_REQ[id]||[]).every(mainStudied);
+const moduleLearned=mi=>moduleTopics[mi].every(mainStudied)||bank.filter(x=>x.mi===mi&&state.items[x.id]?.streak>0).length>=Math.ceil(bank.filter(x=>x.mi===mi).length*.75);
+const nextModule=()=>modules.findIndex((m,i)=>!moduleLearned(i));
+const available=x=>nextModule()===-1||x.mi<=nextModule();
+const availableBank=()=>bank.filter(available);
+const topicLink=id=>id.startsWith('g')?'/#gramatica/'+id:'/#aprender';
+let taughtModules=new Set();
+function teachModule(mi){taughtModules.add(mi);const m=modules[mi];$('question').textContent='Aprende primero: '+m.title;$('kind').textContent='Lee la regla y el ejemplo. Después podrás practicar.';$('options').replaceChildren();$('feedback').textContent='';$('next').hidden=true;$('skip').hidden=true;
+ const p=el('p',m.theory),example=el('p',m.example);example.dir='auto';$('options').append(p,example);
+ const details=el('details'),summary=el('summary','Conceptos de base y ejemplos');details.append(summary);for(const id of moduleTopics[mi]){const r=ARAB_TEACH[id];if(!r)continue;const div=el('div');div.append(el('h3',r[0]));const ar=el('p',r[1]);ar.dir='rtl';div.append(ar,el('p',r[2]));const link=el('a','Estudiar este concepto en el recorrido');link.href=topicLink(id);div.append(link);details.append(div)}$('options').append(details,btn('Practicar →',()=>{render();$('question').focus()}));
+}
+function skillItems(){let k=$("skillFilter").value;return availableBank().filter(x=>k==="weak"?weak(x):k==="write"?x.q[5]?.kind==="write":k==="order"?x.q[5]?.kind==="order":!state.items[x.id]);}
 function skillStatus(){const list=skillItems();$("skillCount").textContent=list.length+" actividades disponibles";$("skillStart").disabled=!list.length;}
 function priority(a){return shuffle(a).sort((a,b)=>{const rank=x=>due(x)?0:!state.items[x.id]?1:2;return rank(a)-rank(b);});}
-function recommend(){let d=bank.filter(due);if(d.length)return {list:priority(d),text:"Tienes "+d.length+" repasos pendientes. Empieza por ellos."};for(let i=0;i<modules.length;i++){let b=bank.filter(x=>x.mi===i&&!state.items[x.id]);if(b.length)return {list:priority(b),text:"Siguiente tema: "+modules[i].title+". "+b.length+" actividades todavía sin practicar."};}return{list:priority(bank),text:"Has practicado todas las actividades. Puedes consolidar con una sesión variada."};}
+function recommend(){let d=availableBank().filter(due);if(d.length)return {list:priority(d),text:'Tienes '+d.length+' repasos de conceptos ya alcanzados.'};const mi=nextModule();if(mi>=0){let b=bank.filter(x=>x.mi===mi);return {list:priority(b),text:'Continuar: '+modules[mi].title+'. Aprende, practica y supera el 75 % de las actividades antes de avanzar.'}}return {list:priority(bank),text:'Has alcanzado todos los módulos. Consolida con una sesión variada.'}}
 function update(){
 const correct=bank.filter(x=>state.items[x.id]?.streak>0).length, reviewed=bank.filter(x=>state.items[x.id]).length, pending=bank.filter(due).length;
 $("summary").textContent=reviewed+" de "+bank.length+" actividades practicadas · "+correct+" con último acierto · "+pending+" por repasar.";
@@ -26,7 +39,7 @@ skillStatus();
 $("examResult").textContent=state.lastExam?"Última evaluación: "+state.lastExam.score+"/"+state.lastExam.total+".":"Todavía no has hecho la evaluación.";
 $("recommended").textContent=recommend().text;
 modules.forEach((m,mi)=>{let b=bank.filter(x=>x.mi===mi),n=b.filter(x=>state.items[x.id]).length,c=b.filter(x=>state.items[x.id]?.streak>0).length;$("module"+mi).textContent=n+"/"+b.length+" practicadas · "+c+" con último acierto";let bar=$("bar"+mi);bar.max=b.length;bar.value=n;});
-$("review").disabled=!pending;save();
+$("review").disabled=!availableBank().some(due);$("exam").disabled=nextModule()!==-1;$("exam").title=nextModule()===-1?"Evaluar lo aprendido":"Completa los módulos primero";save();
 }
 function normalize(s,n){
 s=String(s).normalize("NFKC").trim().toLowerCase().replace(/\s+/g," ");
@@ -34,11 +47,11 @@ if(n==="number"){s=s.replace(/[٠-٩]/g,d=>String("٠١٢٣٤٥٦٧٨٩".indexOf
 if(n==="arabic")return s.replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[.!?؟،]+$/,"").trim();
 return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.!?]+$/,"").trim();
 }
-function start(list,mode="guided"){if(!list.length)return;session=list;pos=0;score=0;records=[];exam=mode==="exam";recall=mode==="recall";$("practice").hidden=false;render();$("practice").scrollIntoView({block:"start"});$("question").focus();}
+function start(list,mode="guided"){const mi=nextModule();if(mode==="exam"&&mi!==-1)return;if(list.some(x=>!available(x)))list=priority(bank.filter(x=>x.mi===mi)).slice(0,size());if(!list.length)return;taughtModules=new Set();session=list;pos=0;score=0;records=[];exam=mode==="exam";recall=mode==="recall";$("practice").hidden=false;render();$("practice").scrollIntoView({block:"start"});$("question").focus();}
 function render(){
 locked=false;ordered=[];const item=session[pos],q=item.q,meta=q[5]||{};
 $("sessionLabel").textContent=(exam?"Evaluación":recall?"Recuerdo activo":"Práctica")+" · "+(pos+1)+"/"+session.length+" · "+modules[item.mi].title;
-$("sessionMeter").max=session.length;$("sessionMeter").value=pos;
+$("sessionMeter").max=session.length;$("sessionMeter").value=pos;if(!exam&&!taughtModules.has(item.mi)){teachModule(item.mi);return}
 $("question").textContent=q[0];$("options").replaceChildren();$("feedback").textContent="";$("next").hidden=true;$("skip").hidden=false;$("kind").textContent="";
 if(meta.kind==="order"){
 $("kind").textContent="Ordenación · toca los pasos en el orden que corresponda.";
@@ -73,15 +86,15 @@ $("options").replaceChildren();$("feedback").textContent="Sesión completa. Pued
 $("next").hidden=true;$("skip").hidden=true;const detail=el("details"),sum=el("summary","Ver corrección de la sesión");detail.append(sum);
 const breakdown=el("div");breakdown.className="session-breakdown";breakdown.append(el("h3","Resultado por tema"));for(const mi of new Set(records.map(r=>r.item.mi))){let rs=records.filter(r=>r.item.mi===mi);breakdown.append(el("p",modules[mi].title+": "+rs.filter(r=>r.ok).length+"/"+rs.length+" aciertos"));}$("options").append(breakdown);
 for(const r of records){let p=el("p",(r.ok?"Correcto: ":"Revisar: ")+r.item.q[0]+" — "+r.item.q[1]+". "+r.item.q[4]);p.dir="auto";detail.append(p);}if(score<session.length)detail.open=true;
-$("options").append(detail,btn("Volver al itinerario",close,"secondary"));if(records.some(r=>!r.ok))$("options").append(btn("Repetir solo errores",()=>start(records.filter(r=>!r.ok).map(r=>r.item))));
+$("options").append(detail,btn("Continuar aprendizaje →",()=>start(recommend().list.slice(0,size()),$("sessionMode").value)),btn("Volver al itinerario",close,"secondary"));if(records.some(r=>!r.ok))$("options").append(btn("Repetir solo errores",()=>start(records.filter(r=>!r.ok).map(r=>r.item))));
 $("question").focus();
 }
 function close(){$("practice").hidden=true;$("course").scrollIntoView({block:"start"});$("course").focus();}
 $("next").addEventListener("click",()=>{pos++;if(pos===session.length)finish();else{render();$("question").focus();}});
 $("skip").addEventListener("click",()=>answer("No respondida"));$("closePractice").addEventListener("click",close);
 document.querySelectorAll("[data-module]").forEach(b=>b.addEventListener("click",()=>start(priority(bank.filter(x=>x.mi===Number(b.dataset.module))).slice(0,size()),$("sessionMode").value)));
-$("startRecommended").addEventListener("click",()=>start(recommend().list.slice(0,size()),$("sessionMode").value));$("mixed").addEventListener("click",()=>start(priority(bank).slice(0,size()),$("sessionMode").value));
-$("review").addEventListener("click",()=>start(priority(bank.filter(due)).slice(0,size()),$("sessionMode").value));
+$("startRecommended").addEventListener("click",()=>start(recommend().list.slice(0,size()),$("sessionMode").value));$("mixed").addEventListener("click",()=>start(priority(availableBank()).slice(0,size()),$("sessionMode").value));
+$("review").addEventListener("click",()=>start(priority(availableBank().filter(due)).slice(0,size()),$("sessionMode").value));
 $("skillFilter").addEventListener("change",skillStatus);
 $("skillStart").addEventListener("click",()=>start(priority(skillItems()).slice(0,size()),$("sessionMode").value));
 $("exam").addEventListener("click",()=>start(shuffle(modules.flatMap((m,i)=>shuffle(bank.filter(x=>x.mi===i)).slice(0,2))),"exam"));
@@ -90,3 +103,4 @@ $("exportCourse").addEventListener("click",()=>{const blob=new Blob([JSON.string
 $("importCourse").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>1000000)throw Error();const v=JSON.parse(await f.text());if(v.format!=="kuest-course-progress-v1"||v.key!==key||!v.state?.items||typeof v.state.items!=="object")throw Error();let n=0;for(const [id,x] of Object.entries(v.state.items)){if(!ids.has(id)||!x||!Number.isInteger(x.streak)||x.streak<0||x.streak>5||!Number.isFinite(x.due)||x.due<0||x.due>Date.now()+31*DAY)continue;const current=state.items[id];if(current&&(!Number.isFinite(x.updated)||x.updated<=(current.updated||Date.now())))continue;state.items[id]={streak:x.streak,due:x.due,last:Number.isFinite(x.last)?x.last:0,updated:Number.isFinite(x.updated)?x.updated:0};n++;}const e1=v.state.lastExam;if(!state.lastExam&&e1&&Number.isInteger(e1.score)&&Number.isInteger(e1.total)&&e1.score>=0&&e1.score<=e1.total&&e1.total>0&&e1.total<=30)state.lastExam={score:e1.score,total:e1.total};update();$("importMessage").textContent="Copia combinada: "+n+" resultados incorporados. Los resultados existentes sin fecha o más recientes se conservaron.";}catch{$("importMessage").textContent="No se ha importado nada: archivo inválido o de otro curso.";}e.target.value="";});
 document.querySelectorAll("[data-js]").forEach(x=>x.hidden=false);update();
 })();
+
